@@ -52,7 +52,7 @@ function Products() {
 
       if (editId) {
         res = await axios.put(
-          `http://localhost:5000/productForm/${editId}`,
+          `https://flower-shop-3b6m.onrender.com/productForm/${editId}`,
           formData
         );
 
@@ -61,7 +61,7 @@ function Products() {
         ));
       } else {
         res = await axios.post(
-          "http://localhost:5000/productForm",
+          "https://flower-shop-3b6m.onrender.com/productForm",
           formData
         );
 
@@ -93,13 +93,13 @@ function Products() {
   };
 
   const deleteProduct = async (id) => {
-    await axios.delete(`http://localhost:5000/productForm/${id}`);
+    await axios.delete(`https://flower-shop-3b6m.onrender.com/productForm/${id}`);
     setProducts(products.filter(p => p._id !== id));
 	 showToast("Product Deleted Successfully 🗑️", "error");
   };
 
   useEffect(() => {
-    axios.get("http://localhost:5000/productForm")
+    axios.get("https://flower-shop-3b6m.onrender.com/productForm")
       .then(res => setProducts(res.data));
   }, []);
 
@@ -165,7 +165,7 @@ function Products() {
               <td>{item.Name}</td>
               <td>
                 <img
-                  src={`http://localhost:5000/uploads/${item.Image}`}
+                  src={`https://flower-shop-3b6m.onrender.com/uploads/${item.Image}`}
                   width="60"height="60"style={{ objectFit: "cover" }}/>
               </td>
               <td>₹{item.Price}</td>
