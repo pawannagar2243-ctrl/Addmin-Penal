@@ -6,7 +6,7 @@ function Dashboard() {
   const [orders, setOrders] = useState([]);
 
   const fetchUsers = async () => {
-    const res = await axios.get("http://localhost:5000/users");
+    const res = await axios.get("https://flower-shop-3b6m.onrender.com/users");
     setUsers(res.data);
 	console.log(res.data);
   };
@@ -16,7 +16,7 @@ function Dashboard() {
   }, []);
    const [filteredProducts, setFilteredProducts] = useState([]);
    const getProducts = async () => {
-    const res = await axios.get("http://localhost:5000/productForm");
+    const res = await axios.get("https://flower-shop-3b6m.onrender.com/productForm");
     setFilteredProducts(res.data);
   };
 
@@ -25,7 +25,7 @@ function Dashboard() {
   }, []);
   
   const fetchOrders = async () => {
-    const res = await axios.get("http://localhost:5000/admin/orders");
+    const res = await axios.get("https://flower-shop-3b6m.onrender.com/admin/orders");
     setOrders(res.data);
   };
    useEffect(() => {
