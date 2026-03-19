@@ -15,7 +15,7 @@ function Category() {
   const [image, setImage] = useState(null);
 
   const getProducts = async () => {
-    const res = await axios.get("http://localhost:5000/productForm");
+    const res = await axios.get("https://flower-shop-3b6m.onrender.com/productForm");
     setProducts(res.data);
   };
 
@@ -25,7 +25,7 @@ function Category() {
 
   const deleteProduct = async (id) => {
     if (!window.confirm("Delete this product?")) return;
-    await axios.delete(`http://localhost:5000/productForm/${id}`);
+    await axios.delete(`https://flower-shop-3b6m.onrender.com/productForm/${id}`);
     getProducts();
   };
 
@@ -59,7 +59,7 @@ function Category() {
     if (image) formData.append("Image", image);
 
     await axios.put(
-      `http://localhost:5000/productForm/${editId}`,
+      `https://flower-shop-3b6m.onrender.com/productForm/${editId}`,
       formData,
       { headers: { "Content-Type": "multipart/form-data" } }
     );
@@ -135,7 +135,7 @@ function Category() {
                       <td>
                         {item.Image ? (
                           <img
-                            src={`http://localhost:5000/uploads/${item.Image}`}
+                            src={`https://flower-shop-3b6m.onrender.com/uploads/${item.Image}`}
                             width="60"
                             height="60"
                             style={{ objectFit: "cover", borderRadius: "8px" }}
