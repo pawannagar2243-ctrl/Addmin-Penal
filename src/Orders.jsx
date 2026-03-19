@@ -9,13 +9,13 @@ function Orders() {
   }, []);
 
   const fetchOrders = async () => {
-    const res = await axios.get("http://localhost:5000/admin/orders");
+    const res = await axios.get("https://flower-shop-3b6m.onrender.com/admin/orders");
     setOrders(res.data);
   };
 
   const updateStatus = async (id, status) => {
     await axios.put(
-      `http://localhost:5000/admin/order-status/${id}`,
+      `https://flower-shop-3b6m.onrender.com/admin/order-status/${id}`,
       { status }
     );
     fetchOrders();
@@ -26,13 +26,13 @@ function Orders() {
       return;
     }
 
-    await axios.delete(`http://localhost:5000/admin/order/${id}`);
+    await axios.delete(`https://flower-shop-3b6m.onrender.com/admin/order/${id}`);
     fetchOrders();
   };
 
   // ✅ NEW: Return Approve / Reject Function
   const handleReturnAction = async (orderId, productId, action) => {
-    await axios.put("http://localhost:5000/admin/return-action", {
+    await axios.put("https://flower-shop-3b6m.onrender.com/admin/return-action", {
       orderId,
       productId,
       action,
