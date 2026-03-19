@@ -5,7 +5,7 @@ function User() {
   const [users, setUsers] = useState([]);
 
   const fetchUsers = async () => {
-    const res = await axios.get("http://localhost:5000/users");
+    const res = await axios.get("https://flower-shop-3b6m.onrender.com/users");
     setUsers(res.data);
   };
 
@@ -15,14 +15,14 @@ function User() {
 
   const deleteUser = async (id) => {
     if (!window.confirm("Delete user?")) return;
-    await axios.delete(`http://localhost:5000/users/${id}`);
+    await axios.delete(`https://flower-shop-3b6m.onrender.com/users/${id}`);
     fetchUsers();
   };
 
   const toggleUser = async (id) => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/toggleUsers/${id}`
+        `https://flower-shop-3b6m.onrender.com/toggleUsers/${id}`
       );
 
       setUsers((prev) =>
@@ -71,7 +71,7 @@ function User() {
                       <td>
                         {item.image ? (
                           <img
-                            src={`http://localhost:5000/uploads/${item.image}`}
+                            src={`https://flower-shop-3b6m.onrender.com/uploads/${item.image}`}
                             width="50"
                             height="50"
                             style={{ objectFit: "cover", borderRadius: "50%" }}
