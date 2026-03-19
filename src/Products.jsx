@@ -45,7 +45,7 @@ function Products() {
     formData.append("Price", data.Price);
     formData.append("discount", data.discount);
     formData.append("Stock", data.Stock);
-    if (image) formData.append("Image", image);
+    if (image) formData.append("image", image);
 
     try {
       let res;
